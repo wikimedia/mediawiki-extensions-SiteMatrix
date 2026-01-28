@@ -24,7 +24,7 @@ class SiteMatrix {
 	/**
 	 * Human-readable site names. (Except they aren't...)
 	 *
-	 * @var string[] site => name<br/>iw-prefix
+	 * @var array<string,string> Maps site identifier => HTML-formatted name<br/>iw-prefix
 	 * @see $wgSiteMatrixSites
 	 */
 	protected $names;
@@ -32,7 +32,7 @@ class SiteMatrix {
 	/**
 	 * Wiki family domain names.
 	 *
-	 * @var string[] site => host
+	 * @var array<string,string> Maps site identifier => host
 	 * @see $wgSiteMatrixSites
 	 */
 	protected $hosts;
@@ -114,8 +114,10 @@ class SiteMatrix {
 
 		foreach ( $wgSiteMatrixSites as $site => $conf ) {
 			$this->sites[] = $site;
-			$this->names[$site] = $conf['name'] . ( isset( $conf['prefix'] ) ?
-				'<br />' . $conf['prefix'] : '' );
+			$this->names[$site] = htmlspecialchars( $conf['name'] );
+			if ( ( $conf['prefix'] ?? '' ) !== '' ) {
+				$this->names[$site] .= '<br />' . htmlspecialchars( $conf['prefix'] );
+			}
 			$this->hosts[$site] = $conf['host'];
 		}
 
@@ -194,7 +196,7 @@ class SiteMatrix {
 	/**
 	 * Get family names in an almost-human-readable format (will be something like 'Wikipedia<br/>w').
 	 *
-	 * @return string[] family => name
+	 * @return array<string,string> Maps site identifier => HTML-formatted name<br/>iw-prefix
 	 */
 	public function getNames() {
 		return $this->names;

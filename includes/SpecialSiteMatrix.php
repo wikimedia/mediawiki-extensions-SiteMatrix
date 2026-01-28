@@ -40,8 +40,12 @@ class SpecialSiteMatrix extends SpecialPage {
 			"</tr>
 			<tr>";
 		foreach ( $matrix->getNames() as $id => $name ) {
-			$url = $matrix->getSiteUrl( $id );
-			$s .= Html::rawElement( 'th', [], "<a href=\"{$url}\">{$name}</a>" );
+			$s .= Html::rawElement( 'th', [],
+				Html::rawElement( 'a',
+					[ 'href' => $matrix->getSiteUrl( $id ) ],
+					$name
+				)
+			);
 		}
 		$s .= "</tr>\n";
 
@@ -73,17 +77,19 @@ class SpecialSiteMatrix extends SpecialPage {
 				Html::rawElement( 'strong', $attribs, $langDisplay )
 			);
 
-			foreach ( $matrix->getNames() as $site => $name ) {
+			foreach ( $matrix->getNames() as $site => $_ ) {
 				if ( $matrix->exist( $lang, $site ) ) {
-					# Wiki exists
-					$url = $matrix->getUrl( $lang, $site );
-					$closed = $matrix->isClosed( $lang, $site );
-					$s .= "<td>" . ( $closed ? "<del>" : '' ) .
-						"<a href=\"{$url}\">{$lang}</a>" . ( $closed ? "</del>" : '' ) . '</td>';
+					$html = Html::element( 'a',
+						[ 'href' => $matrix->getUrl( $lang, $site ) ],
+						$lang
+					);
+					if ( $matrix->isClosed( $lang, $site ) ) {
+						$html = Html::rawElement( 'del', [], $html );
+					}
 				} else {
-					# Non-existent wiki
-					$s .= "<td>{$lang}</td>";
+					$html = htmlspecialchars( $lang );
 				}
+				$s .= Html::rawElement( 'td', [], $html );
 			}
 			$s .= "</tr>\n";
 		}
@@ -93,20 +99,24 @@ class SpecialSiteMatrix extends SpecialPage {
 		$totalCount = 0;
 		$s .= '<tr><th rowspan="2" id="total">' .
 			$this->msg( 'sitematrix-sitetotal' )->escaped() . '</th>';
-		foreach ( $matrix->getNames() as $site => $name ) {
-			$url = $matrix->getSiteUrl( $site );
+		foreach ( $matrix->getNames() as $site => $_ ) {
 			$count = $matrix->getCountPerSite( $site );
 			$totalCount += $count;
-			$count = htmlspecialchars( $language->formatNum( $count ) );
-			$s .= "<th><a href=\"{$url}\">{$count}</a></th>";
+			$s .= Html::rawElement( 'th', [],
+				Html::element( 'a',
+					[ 'href' => $matrix->getSiteUrl( $site ) ],
+					$language->formatNum( $count )
+				)
+			);
 		}
 		$s .= '</tr>';
 
-		$s .= '<tr>';
-		$noProjects = count( $matrix->getNames() );
-		$totalCount = htmlspecialchars( $language->formatNum( $totalCount ) );
-		$s .= "<th colspan=\"{$noProjects }\">{$totalCount}</th>";
-		$s .= '</tr>';
+		$s .= Html::rawElement( 'tr', [],
+			Html::element( 'th',
+				[ 'colspan' => count( $matrix->getNames() ) ],
+				$language->formatNum( $totalCount )
+			)
+		);
 
 		$s .= Html::closeElement( 'table' ) . "\n";
 
@@ -146,7 +156,10 @@ class SpecialSiteMatrix extends SpecialPage {
 			}
 			$closed = $matrix->isClosed( $lang, $site );
 			$s .= '<tr><td>' . ( $closed ? '<del>' : '' ) .
-				$language->specialList( '<a href="' . $url . '/">' . $langhost . "</a>", $flagsStr ) .
+				$language->specialList(
+					Html::element( 'a', [ 'href' => "$url/" ], $langhost ),
+					$flagsStr
+				) .
 				( $closed ? '</del>' : '' ) . '</td>';
 			$s .= '<td>' . $matrix->getLanguageCode( $lang, $site ) . '</td>';
 			$s .= "</tr>\n";
