@@ -1,0 +1,17 @@
+{
+	"@metadata": {
+		"authors": [
+			"Vajotwo"
+		]
+	},
+	"apihelp-sitematrix-summary": "Recupera ła łista dei siti Wikimedia.",
+	"apihelp-sitematrix-extended-description": "El còdaxe (tècnegamente dbname/wikiid) el xe el còdaxe de łengua pì cueło de’l projeto pai projeti de contenuto, o el sotodomìnio pì el domìnio prinsipałe par tuti i altri.",
+	"apihelp-sitematrix-param-type": "Filtra ła matrise dei siti par tipo:",
+	"apihelp-sitematrix-paramvalue-type-special": "Projeti Wikimedia ùnichi e multiłèngui.",
+	"apihelp-sitematrix-paramvalue-type-language": "Projeti Wikimedia co sto còdaxe de łengua.",
+	"apihelp-sitematrix-param-state": "Filtra ła matrise dei siti par stato de ła wiki.",
+	"apihelp-sitematrix-param-langprop": "Cuałe informasion so na łengua retornar.",
+	"apihelp-sitematrix-param-siteprop": "Cuałe informasion so un sito retornar.",
+	"apihelp-sitematrix-param-limit": "Nùmaro màsimo de rexułtati.",
+	"apihelp-sitematrix-example-1": "Mostra ła matrise dei siti"
+}

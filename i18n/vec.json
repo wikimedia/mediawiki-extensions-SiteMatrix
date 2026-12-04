@@ -2,15 +2,22 @@
 	"@metadata": {
 		"authors": [
 			"Candalua",
-			"GatoSelvadego"
+			"GatoSelvadego",
+			"Vajotwo"
 		]
 	},
-	"sitematrix-desc": "Mostra un [[Special:SiteMatrix|elenco dei siti Wikimedia]]",
+	"sitematrix": "Łista de łe wiki",
+	"sitematrix-summary": "Sta pàjina speçałe ła ełenca tute łe wiki de sto grupo de wiki.",
+	"sitematrix-desc": "Mostra na [[Special:SiteMatrix|łista de łe wiki]]",
 	"sitematrix-language": "Lengua",
 	"sitematrix-project": "Nome del progeto, colegamento interprogeto e colegamento inter-wiki",
-	"sitematrix-other-projects": "Altri projeti",
+	"sitematrix-others": "Altri projeti",
+	"sitematrix-other-projects": "Projeto",
+	"sitematrix-other-projects-language": "Łengua",
 	"sitematrix-total": "'''Contegio total: $1'''",
 	"sitematrix-sitetotal": "Total",
-	"sitematrix-private": "privato",
-	"sitematrix-fishbowl": "modifiche limità"
+	"sitematrix-closed": "nissun aceso in scritura, aceso conpleto in letura",
+	"sitematrix-private": "aceso łimità in letura e scritura",
+	"sitematrix-fishbowl": "aceso łimità in scritura, aceso conpleto in letura",
+	"sitematrix-nonglobal": "pùblego, ma co rejistrasion obłigatoria"
 }
