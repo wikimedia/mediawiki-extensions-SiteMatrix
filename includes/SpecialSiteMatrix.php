@@ -76,15 +76,15 @@ class SpecialSiteMatrix extends SpecialPage {
 			);
 
 			foreach ( $matrix->getNames() as $site => $name ) {
-				$url = $matrix->getUrl( $lang, $site );
 				if ( $matrix->exist( $lang, $site ) ) {
 					# Wiki exists
+					$url = $matrix->getUrl( $lang, $site );
 					$closed = $matrix->isClosed( $lang, $site );
 					$s .= "<td>" . ( $closed ? "<del>" : '' ) .
 						"<a href=\"{$url}\">{$lang}</a>" . ( $closed ? "</del>" : '' ) . '</td>';
 				} else {
 					# Non-existent wiki
-					$s .= "<td><a href=\"{$url}\" class=\"new\">{$lang}</a></td>";
+					$s .= "<td>{$lang}</td>";
 				}
 			}
 			$s .= "</tr>\n";
