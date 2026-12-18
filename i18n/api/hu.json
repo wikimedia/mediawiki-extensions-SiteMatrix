@@ -1,0 +1,17 @@
+{
+	"@metadata": {
+		"authors": [
+			"Dj"
+		]
+	},
+	"apihelp-sitematrix-summary": "A Wikimédia-webhelyek listájának lekérése.",
+	"apihelp-sitematrix-extended-description": "A kód (technikailag dbname/wikiid) a tartalmi projektek esetében a nyelvkód és a projektkód, az összes többi projekt esetében pedig az aldomain és a fődomain összefűzéséből áll.",
+	"apihelp-sitematrix-param-type": "A webhelymátrix szűrése típus szerint:",
+	"apihelp-sitematrix-paramvalue-type-special": "Egyedi és többnyelvű Wikimédia-projektek.",
+	"apihelp-sitematrix-paramvalue-type-language": "Az adott nyelvkódhoz tartozó Wikimédia-projektek.",
+	"apihelp-sitematrix-param-state": "A webhelymátrix szűrése a wikik állapota szerint.",
+	"apihelp-sitematrix-param-langprop": "Milyen információkat adjon vissza a nyelvről.",
+	"apihelp-sitematrix-param-siteprop": "Milyen információkat adjon vissza a webhelyről.",
+	"apihelp-sitematrix-param-limit": "A találatok maximális száma.",
+	"apihelp-sitematrix-example-1": "A webhelymátrix megjelenítése"
+}
