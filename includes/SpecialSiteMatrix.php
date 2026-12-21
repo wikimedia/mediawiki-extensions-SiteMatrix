@@ -29,16 +29,18 @@ class SpecialSiteMatrix extends SpecialPage {
 		# Construct the HTML
 
 		# Header row
-		$s = Html::openElement( 'table', [ 'class' => 'wikitable', 'id' => 'mw-sitematrix-table' ] ) .
-			"<tr>" .
+		$s = Html::openElement( 'table', [ 'class' => 'wikitable', 'id' => 'mw-sitematrix-table' ] );
+		$s .= Html::rawElement( 'tr', [],
 			Html::element( 'th',
 				[ 'rowspan' => 2 ],
-				$this->msg( 'sitematrix-language' )->text() ) .
+				$this->msg( 'sitematrix-language' )->text()
+			) .
 			Html::element( 'th',
 				[ 'colspan' => count( $matrix->getSites() ) ],
-				$this->msg( 'sitematrix-project' )->text() ) .
-			"</tr>
-			<tr>";
+				$this->msg( 'sitematrix-project' )->text()
+			)
+		);
+		$s .= Html::openElement( 'tr' );
 		foreach ( $matrix->getNames() as $id => $name ) {
 			$s .= Html::rawElement( 'th', [],
 				Html::rawElement( 'a',
@@ -47,11 +49,11 @@ class SpecialSiteMatrix extends SpecialPage {
 				)
 			);
 		}
-		$s .= "</tr>\n";
+		$s .= Html::closeElement( 'tr' );
 
 		# Bulk of table
 		foreach ( $matrix->getLangList() as $lang ) {
-			$s .= '<tr>';
+			$s .= Html::openElement( 'tr' );
 			$attribs = [];
 			if ( isset( $localLanguageNames[$lang] ) ) {
 				$attribs['title'] = $localLanguageNames[$lang];
@@ -91,14 +93,17 @@ class SpecialSiteMatrix extends SpecialPage {
 				}
 				$s .= Html::rawElement( 'td', [], $html );
 			}
-			$s .= "</tr>\n";
+			$s .= Html::closeElement( 'tr' );
 		}
 
 		$language = $this->getLanguage();
 		# Total
 		$totalCount = 0;
-		$s .= '<tr><th rowspan="2" id="total">' .
-			$this->msg( 'sitematrix-sitetotal' )->escaped() . '</th>';
+		$s .= Html::openElement( 'tr' );
+		$s .= Html::element( 'th',
+			[ 'rowspan' => 2, 'id' => 'total' ],
+			$this->msg( 'sitematrix-sitetotal' )->text()
+		);
 		foreach ( $matrix->getNames() as $site => $_ ) {
 			$count = $matrix->getCountPerSite( $site );
 			$totalCount += $count;
@@ -109,7 +114,7 @@ class SpecialSiteMatrix extends SpecialPage {
 				)
 			);
 		}
-		$s .= '</tr>';
+		$s .= Html::closeElement( 'tr' );
 
 		$s .= Html::rawElement( 'tr', [],
 			Html::element( 'th',
@@ -118,17 +123,21 @@ class SpecialSiteMatrix extends SpecialPage {
 			)
 		);
 
-		$s .= Html::closeElement( 'table' ) . "\n";
+		$s .= Html::closeElement( 'table' );
 
 		# Specials
-		$s .= '<h2 id="mw-sitematrix-others">' . $this->msg( 'sitematrix-others' )->escaped() . '</h2>';
+		$s .= Html::element( 'h2',
+			[ 'id' => 'mw-sitematrix-others' ],
+			$this->msg( 'sitematrix-others' )->text()
+		);
 
 		$s .= Html::openElement( 'table',
-			[ 'class' => 'wikitable', 'id' => 'mw-sitematrix-other-table' ] ) .
-			"<tr>" .
+			[ 'class' => 'wikitable', 'id' => 'mw-sitematrix-other-table' ]
+		);
+		$s .= Html::rawElement( 'tr', [],
 			Html::element( 'th', [], $this->msg( 'sitematrix-other-projects' )->text() ) .
-			Html::element( 'th', [], $this->msg( 'sitematrix-other-projects-language' )->text() ) .
-			"</tr>";
+			Html::element( 'th', [], $this->msg( 'sitematrix-other-projects-language' )->text() )
+		);
 
 		foreach ( $matrix->getSpecials() as [ $lang, $site ] ) {
 			// sanity check
@@ -150,22 +159,25 @@ class SpecialSiteMatrix extends SpecialPage {
 			if ( $matrix->isNonGlobal( $lang . $site ) ) {
 				$flags[] = $this->msg( 'sitematrix-nonglobal' )->escaped();
 			}
-			$flagsStr = implode( ', ', $flags );
 			if ( $site != 'wiki' ) {
 				$langhost .= $site;
 			}
-			$closed = $matrix->isClosed( $lang, $site );
-			$s .= '<tr><td>' . ( $closed ? '<del>' : '' ) .
-				$language->specialList(
-					Html::element( 'a', [ 'href' => "$url/" ], $langhost ),
-					$flagsStr
-				) .
-				( $closed ? '</del>' : '' ) . '</td>';
-			$s .= '<td>' . $matrix->getLanguageCode( $lang, $site ) . '</td>';
-			$s .= "</tr>\n";
+
+			$html = $language->specialList(
+				Html::element( 'a', [ 'href' => "$url/" ], $langhost ),
+				implode( $this->msg( 'comma-separator' )->escaped(), $flags )
+			);
+			if ( $matrix->isClosed( $lang, $site ) ) {
+				$html = Html::rawElement( 'del', [], $html );
+			}
+
+			$s .= Html::rawElement( 'tr', [],
+				Html::rawElement( 'td', [], $html ) .
+				Html::element( 'td', [], $matrix->getLanguageCode( $lang, $site ) )
+			);
 		}
 
-		$s .= Html::closeElement( 'table' ) . "\n";
+		$s .= Html::closeElement( 'table' );
 
 		$this->getOutput()->addHTML( $s );
 		$this->getOutput()->addWikiMsg( 'sitematrix-total', $language->formatNum( $matrix->getCount() ) );
