@@ -1,12 +1,22 @@
 {
 	"@metadata": {
 		"authors": [
-			"Saraiki"
+			"Saraiki",
+			"Tauqeerkhansurani"
 		]
 	},
+	"sitematrix": "وکیاں دی فہرست",
+	"sitematrix-summary": "ایہ خاص صفحہ ایں وکی فارم وچ ساریاں وکیاں دی فہرست ݙیندا اے۔",
+	"sitematrix-desc": "[[Special:SiteMatrix|وکیاں دی فہرست]] ݙکھیندا اے",
 	"sitematrix-language": "زبان",
-	"sitematrix-other-projects": "ٻئے منصوبے",
+	"sitematrix-project": "منصوبے دا ناں، بین المنصوبہ لنک تے بین الوکی لنک",
+	"sitematrix-others": "ٻئے منصوبے",
+	"sitematrix-other-projects": "منصوبہ",
 	"sitematrix-other-projects-language": "زبان",
 	"sitematrix-total": "'''پوری گنتی: $1'''",
-	"sitematrix-sitetotal": "کُل"
+	"sitematrix-sitetotal": "کُل",
+	"sitematrix-closed": "لکھݨ رسائی کائنی، مکمل پڑھݨ رسائی",
+	"sitematrix-private": "پڑھݨ تے لکھݨ رسائی محدود اے",
+	"sitematrix-fishbowl": "محدود لکھݨ رسائی، مکمل پڑھݨ رسائی",
+	"sitematrix-nonglobal": "عوامی پر رجسٹریشن ضروری اے"
 }
