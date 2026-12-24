@@ -1,0 +1,17 @@
+{
+	"@metadata": {
+		"authors": [
+			"Tauqeerkhansurani"
+		]
+	},
+	"apihelp-sitematrix-summary": "Wikimedia سائٹاں دی فہرست گھنو۔",
+	"apihelp-sitematrix-extended-description": "کوڈ (تکنیکی طور تے dbname/wikiid) یا تاں مواد منصوبیاں کیتے زبان کوڈ + منصوبہ کوڈ ہے یا ٻئے ساریاں کیتے ذیلی ڈومین + مرکزی ڈومین ہے۔",
+	"apihelp-sitematrix-param-type": "قسم دے مطابق Site Matrix چھاݨو:",
+	"apihelp-sitematrix-paramvalue-type-special": "ہک واری آلے تے کثیر لسانی Wikimedia منصوبے۔",
+	"apihelp-sitematrix-paramvalue-type-language": "ایں زبان کوڈ دے تحت Wikimedia منصوبے۔",
+	"apihelp-sitematrix-param-state": "وکی حیثیت دے مطابق Site Matrix چھاݨو۔",
+	"apihelp-sitematrix-param-langprop": "زبان بارے کہڑی معلومات واپس کرݨی ہے۔",
+	"apihelp-sitematrix-param-siteprop": "سائٹ بارے کہڑی معلومات واپس کرݨی ہے۔",
+	"apihelp-sitematrix-param-limit": "نتائج دی ودھ توں ودھ تعداد۔",
+	"apihelp-sitematrix-example-1": "سائٹ میٹرکس ݙکھائو"
+}
