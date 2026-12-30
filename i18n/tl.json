@@ -1,12 +1,13 @@
 {
 	"@metadata": {
 		"authors": [
-			"AnakngAraw"
+			"AnakngAraw",
+			"Jojit fb"
 		]
 	},
 	"sitematrix-desc": "Nagpapakita ng isang [[Special:SiteMatrix|talaan ng mga wiki ng Wikimedia]]",
 	"sitematrix-language": "Wika",
-	"sitematrix-project": "Pangalan ng proyekto, kawing sa kaugnay na proyekto (inter-proyekto) at kawing sa kaugnay na wiki (''interwiki'')",
+	"sitematrix-project": "Pangalan ng proyekto, link na inter-proyekto at link na interwiki",
 	"sitematrix-other-projects": "Iba pang mga proyekto",
 	"sitematrix-total": "'''Kabuoang bilang: $1'''",
 	"sitematrix-sitetotal": "Kabuoan",
