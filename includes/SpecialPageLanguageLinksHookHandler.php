@@ -4,7 +4,7 @@ namespace MediaWiki\Extension\SiteMatrix;
 
 use MediaWiki\Config\Config;
 use MediaWiki\Interwiki\InterwikiLookup;
-use MediaWiki\Languages\LanguageFactory;
+use MediaWiki\Language\LanguageFactory;
 use MediaWiki\MainConfigNames;
 use MediaWiki\MediaWikiServices;
 use MediaWiki\Output\Hook\BeforePageDisplayHook;
